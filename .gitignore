@@ -1,0 +1,14 @@
+# Rust
+server/target/
+**/target/
+
+# Node / Vite
+client/node_modules/
+client/dist/
+*.log
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
