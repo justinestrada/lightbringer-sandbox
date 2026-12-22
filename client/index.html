@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lightbringer — Phase 0</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="hud">
+        <header class="brand">
+          <span class="mark">Lightbringer</span>
+          <span class="phase">Phase 0</span>
+        </header>
+        <aside class="panel controls">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+            <li><kbd>Space</kbd> jump</li>
+            <li><kbd>Shift</kbd> sprint</li>
+            <li>Right-drag / click lock look</li>
+            <li>Scroll zoom</li>
+          </ul>
+        </aside>
+        <aside class="panel status" id="status">
+          <div><span class="label">Connection</span> <span id="conn">connecting…</span></div>
+          <div><span class="label">Position</span> <span id="pos">—</span></div>
+          <div><span class="label">Players</span> <span id="players">0</span></div>
+          <div><span class="label">Ping</span> <span id="ping">—</span></div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

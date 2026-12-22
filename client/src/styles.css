@@ -1,0 +1,171 @@
+:root {
+  --bg-deep: #0b1220;
+  --ink: #e8eef8;
+  --muted: #9aabc4;
+  --accent: #3ecf8e;
+  --accent-dim: rgba(62, 207, 142, 0.18);
+  --panel: rgba(10, 16, 28, 0.62);
+  --line: rgba(232, 238, 248, 0.12);
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#game:active {
+  cursor: grabbing;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brand {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.brand .mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+}
+
+.brand .phase {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.panel {
+  position: absolute;
+  backdrop-filter: blur(10px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.controls {
+  left: 1.4rem;
+  bottom: 1.4rem;
+  max-width: 16rem;
+}
+
+.controls ul {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.controls li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.35rem;
+  text-align: center;
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.status {
+  right: 1.4rem;
+  bottom: 1.4rem;
+  min-width: 12.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.status .label {
+  color: var(--muted);
+  display: inline-block;
+  min-width: 5.2rem;
+}
+
+#conn.online {
+  color: var(--accent);
+}
+
+#conn.offline {
+  color: #ff8d7a;
+}
+
+#pos,
+#players,
+#ping {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .controls {
+    display: none;
+  }
+
+  .brand {
+    top: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .status {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    min-width: 0;
+  }
+}
